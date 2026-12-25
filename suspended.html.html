@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সংযোগ সাময়িক বন্ধ | গতি এক্সপ্রেস</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0b1026 0%, #171e45 50%, #2d1b4e 100%);
+            color: #ffffff;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: 0;
+            pointer-events: none;
+        }
+        body::before {
+            width: 320px;
+            height: 320px;
+            background: rgba(59, 130, 246, 0.35);
+            top: -80px;
+            left: -80px;
+        }
+        body::after {
+            width: 350px;
+            height: 350px;
+            background: rgba(147, 51, 234, 0.35);
+            bottom: -100px;
+            right: -100px;
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 490px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 24px;
+            padding: 32px 26px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+        }
+
+        .logo-wrap {
+            margin-bottom: 10px;
+        }
+        .logo-wrap img {
+            max-height: 58px;
+            max-width: 220px;
+            object-fit: contain;
+        }
+
+        /* বড় ও লাইভ রঙ পরিবর্তন হওয়া অ্যানিমেটেড গ্র্যাডিয়েন্ট নাম */
+        .brand {
+            font-size: 38px;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: 0.5px;
+            background: linear-gradient(
+                270deg,
+                #38bdf8,
+                #60a5fa,
+                #818cf8,
+                #c084fc,
+                #f472b6,
+                #38bdf8
+            );
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: liveGradient 5s ease infinite;
+            margin-bottom: 16px;
+            filter: drop-shadow(0 0 12px rgba(96, 165, 250, 0.25));
+        }
+
+        @keyframes liveGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .status-icon {
+            width: 66px;
+            height: 66px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            background: rgba(239, 68, 68, 0.14);
+            border: 2px solid rgba(239, 68, 68, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+            70% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        .status-icon svg {
+            width: 30px;
+            height: 30px;
+            stroke: #f87171;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #ef4444, #dc2626);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 7px 20px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35);
+        }
+
+        .time-box {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .time-pill {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 5px 12px;
+            font-size: 13px;
+            color: #cbd5e1;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .bill-highlight {
+            background: linear-gradient(90deg, rgba(250, 204, 21, 0.18), rgba(245, 158, 11, 0.22));
+            border: 1px solid rgba(250, 204, 21, 0.55);
+            color: #fde047;
+            font-size: 21px;
+            font-weight: 700;
+            padding: 12px 16px;
+            border-radius: 14px;
+            margin-bottom: 14px;
+            box-shadow: 0 0 22px rgba(250, 204, 21, 0.18);
+            letter-spacing: 0.2px;
+        }
+
+        p {
+            font-size: 15px;
+            line-height: 1.65;
+            color: #cbd5e1;
+            margin-bottom: 22px;
+        }
+
+        .btn-pay {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px 24px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 14px;
+            background: linear-gradient(90deg, #2563eb 0%, #7c3aed 100%);
+            box-shadow: 0 10px 25px rgba(124, 58, 237, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-bottom: 18px;
+        }
+
+        .btn-pay:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(59, 130, 246, 0.5);
+        }
+
+        .guide-preview {
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            cursor: zoom-in;
+            background: rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .guide-preview:hover {
+            transform: scale(1.015);
+            border-color: rgba(192, 132, 252, 0.5);
+        }
+        .guide-preview img {
+            width: 100%;
+            display: block;
+            height: auto;
+        }
+        .img-fallback {
+            display: none;
+            padding: 14px;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+        .img-fallback a {
+            color: #60a5fa;
+            text-decoration: underline;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            inset: 0;
+            background: rgba(5, 8, 20, 0.92);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            position: relative;
+            max-width: 820px;
+            width: 100%;
+            max-height: 92vh;
+            overflow-y: auto;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: #0f172a;
+        }
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .close-btn {
+            position: fixed;
+            top: 18px;
+            right: 22px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(239, 68, 68, 0.9);
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+
+        .footer {
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .footer strong {
+            color: #e2e8f0;
+        }
+
+        .footer a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="logo-wrap">
+            <img src="LOGO_URL_HERE" alt="Goti Express Logo" onerror="this.style.display='none';">
+        </div>
+        <div class="brand">গতি এক্সপ্রেস</div>
+
+        <div class="status-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+                <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path>
+                <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path>
+                <path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path>
+                <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"></path>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                <line x1="12" y1="20" x2="12.01" y2="20"></line>
+            </svg>
+        </div>
+
+        <div class="badge">আপনার ইন্টারনেট সাময়িকভাবে বন্ধ আছে</div>
+
+        <div class="time-box">
+            <div class="time-pill" id="live-date">--</div>
+            <div class="time-pill" id="live-time">--</div>
+            <div class="time-pill" id="live-day">--</div>
+        </div>
+
+        <div class="bill-highlight">⚠️ অনুগ্রহ করে মাসিক বিল পরিশোধ করুন</div>
+
+        <p>প্রিয় গ্রাহক, নিরবচ্ছিন্ন ও দ্রুতগতির ইন্টারনেট সেবা চালু রাখতে অনুগ্রহ করে বিল পরিশোধ করুন। পেমেন্ট সম্পন্ন হওয়ার সাথে সাথেই সংযোগটি অটোমেটিক চালু হয়ে যাবে।</p>
+
+        <a href="http://selfcare.gotiexpress.com" class="btn-pay">
+            <span>⚡ বিল পে করুন</span>
+        </a>
+
+        <div class="guide-preview" onclick="openModal()" title="বড় করে দেখতে ক্লিক করুন">
+            <img id="guideImg" referrerpolicy="no-referrer"
+                 src="https://ik.imagekit.io/gOtiExpress2026/billing.jpg"
+                 alt="সহজে বিল পরিশোধের নিয়মাবলী"
+                 onerror="this.style.display='none'; document.getElementById('imgFallback').style.display='block';">
+            <div class="img-fallback" id="imgFallback">
+                ছবিটি লোড হচ্ছে না। <a href="https://ik.imagekit.io/gOtiExpress2026/billing.jpg" target="_blank">এখানে ক্লিক করে ছবিটি দেখুন</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            সহায়তার জন্য আমাদের সাথে যোগাযোগ করুন:<br>
+            <strong>মোবাইল - +88 01815-151122, +88 01813-910850 </strong><br>
+            ওয়েবসাইট: <a href="https://www.gotiexpress.com" target="_blank">www.gotiexpress.com</a>
+        </div>
+    </div>
+
+    <div class="modal" id="guideModal" onclick="closeModal(event)">
+        <button class="close-btn" onclick="document.getElementById('guideModal').classList.remove('active')">&times;</button>
+        <div class="modal-content">
+            <img referrerpolicy="no-referrer"
+                 src="https://ik.imagekit.io/gOtiExpress2026/billing.jpg"
+                 alt="সহজে বিল পরিশোধের নিয়মাবলী">
+        </div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const dateOpts = { day: '2-digit', month: 'long', year: 'numeric' };
+            const timeOpts = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+            const dayOpts = { weekday: 'long' };
+
+            document.getElementById('live-date').textContent = now.toLocaleDateString('en-GB', dateOpts);
+            document.getElementById('live-time').textContent = now.toLocaleTimeString('en-US', timeOpts);
+            document.getElementById('live-day').textContent = now.toLocaleDateString('en-US', dayOpts);
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        function openModal() {
+            document.getElementById('guideModal').classList.add('active');
+        }
+        function closeModal(e) {
+            if (e.target.id === 'guideModal') {
+                document.getElementById('guideModal').classList.remove('active');
+            }
+        }
+    </script>
+
+</body>
+</html>
